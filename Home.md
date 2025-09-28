@@ -18,7 +18,23 @@ En esta página se encontrará el desarrollo de las actividades descriptivas del
 
 # Actividad 3
 
+En el módulo *appointment* aplicamos el principio de Inversión de Dependencias (Dependency Inversion Principle – DIP) al caso de envío de recordatorios por correo electrónico.
 
+## Problema
+Antes, el sistema de recordatorios estaba acoplado a un único servicio de correo (Gmail), lo cual dificultaba:
+- Sustituir el proveedor de correos (ej. Outlook, Yahoo).
+- Realizar pruebas sin depender de un servidor real.
+- Escalar la aplicación a más integraciones.
+
+## Solución
+Se creó una abstracción EmailService que define el contrato de cualquier servicio de correo.  
+Luego se implementó GmailService como caso concreto y se desarrolló un ReminderService que depende de la abstracción, no de una implementación específica.
+
+## Beneficios
+- *Desacoplamiento*: la lógica de negocio no depende de un proveedor concreto.
+- *Flexibilidad*: es fácil cambiar entre Gmail, Outlook o un servicio simulado.
+- *Testabilidad*: se pueden crear FakeEmailService para pruebas unitarias.
+- *Mantenibilidad*: el código es más limpio y extensible.
 
 # Actividad 4
 
