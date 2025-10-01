@@ -1,6 +1,6 @@
 En esta página se encontrará el desarrollo de las actividades descriptivas del taller 01
 
-# Actividad 2
+
 
 # Actividad 2 – Revisión Autocrítica
 
